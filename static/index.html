@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>轻量进销存系统</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232f6fed'/><path d='M3 5h10v2H3zm0 4h10v2H3z' fill='white'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="login-view" class="login-page" hidden>
+    <form id="login-form" class="login-card">
+      <h1>轻量进销存系统</h1>
+      <p class="sub">商品 · 库存 · 预警 · 流水</p>
+      <div class="field" style="margin-bottom:14px">
+        <label for="login-username">账号</label>
+        <input type="text" id="login-username" autocomplete="username" required>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="login-password">密码</label>
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn primary" style="width:100%" id="login-submit">登 录</button>
+      <div class="err" id="login-error"></div>
+    </form>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app-view" class="layout" hidden>
+    <aside class="sidebar">
+      <div class="brand">轻量进销存</div>
+      <nav id="nav"></nav>
+      <div class="sidebar-footer">
+        <div class="who"><b id="user-name"></b><span id="user-role"></span></div>
+        <button class="link-btn" id="btn-pwd">修改密码</button>
+        <button class="link-btn" id="btn-logout">退出登录</button>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="page-head">
+        <h1 id="page-title"></h1>
+        <div id="page-actions"></div>
+      </div>
+      <div id="page-body"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
